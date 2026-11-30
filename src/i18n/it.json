@@ -33,18 +33,18 @@
   "hero": {
     "intro": "Mister Pagliacci è un pagliaccio triste che vive nella barra dei menu o nella barra delle applicazioni. Più o meno una volta all'ora ti racconta una battuta.",
     "another": "Un'altra",
-    "shh": "Shh",
+    "shh": "Silenzio",
     "wake": "Svegliati"
   },
   "manners": {
     "title": "Racconta battute. Mai durante una chiamata.",
     "slides": "Né sopra le tue slide",
     "away": "Né a una stanza vuota",
-    "shh": "Né dopo uno shh",
+    "shh": "Né dopo un «silenzio»",
     "network": "Non gli serve internet"
   },
   "promise": {
-    "body": "Non va mai online, e battute, impostazioni e voce sono tutte gratis. Con un acquisto unico da sostenitore indossa anche i suoi altri costumi."
+    "body": "Non va mai online, e battute, impostazioni e voce sono tutte gratis. Se diventi Sostenitore, con un acquisto unico, indossa anche gli altri suoi costumi."
   },
   "finale": {
     "title": "…ma chi fa ridere Mister Pagliacci?",
@@ -76,8 +76,8 @@
     "home": "Torna da Mister Pagliacci"
   },
   "runtime": {
-    "shhCut": "Shh. Si è fermato a metà parola e non fiaterà finché non lo svegli.",
-    "shhQuiet": "Shh. Non fiaterà finché non lo svegli.",
+    "shhCut": "Silenzio. Si è fermato a metà parola e non fiaterà finché non lo svegli.",
+    "shhQuiet": "Silenzio. Non fiaterà finché non lo svegli.",
     "wakeResume": "Dov'ero rimasto? Ah, sì:",
     "woken": "Sveglio. Aspetterà un po' prima della prossima.",
     "reactions": ["…", "Mh.", "Ah! Non dirlo a nessuno: la lacrima è dipinta, il sorriso no."]
