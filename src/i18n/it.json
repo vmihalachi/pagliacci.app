@@ -3,15 +3,15 @@
     "lang": "it"
   },
   "meta": {
-    "title": "Mister Pagliacci: un pagliaccio triste che racconta battute dal desktop",
+    "title": "Mister Pagliacci: un pagliaccio triste che racconta battute dalla scrivania",
     "description": "Mister Pagliacci vive nella barra dei menu o delle applicazioni e circa una volta all'ora racconta una battuta, in uno o due tempi. Durante le chiamate sta zitto e non va mai online.",
     "url": "https://pagliacci.app/it/",
-    "ogTitle": "Mister Pagliacci: un pagliaccio triste sul tuo desktop",
+    "ogTitle": "Mister Pagliacci: un pagliaccio triste sulla tua scrivania",
     "ogDescription": "Più o meno una volta all'ora racconta una battuta, e sa quando smettere. Gratis per Mac e Windows.",
     "ogImageAlt": "Una battuta in grande su fondo rosso: Ho chiesto un aumento al circo. Mi hanno dato le scarpe più grandi."
   },
   "og": {
-    "subtitle": "Un pagliaccio triste sul tuo desktop"
+    "subtitle": "Un pagliaccio triste sulla tua scrivania"
   },
   "a11y": {
     "skipLink": "Vai al contenuto",
@@ -53,7 +53,7 @@
     "again": "Raccontagliene un'altra"
   },
   "get": {
-    "title": "Fagli un posto sul desktop.",
+    "title": "Fagli un posto sulla scrivania.",
     "lede": "È piccolo, è educato e un po' di compagnia gli farebbe bene."
   },
   "footer": {
