@@ -57,6 +57,7 @@
     "lede": "He's small, he's polite, and he could use the company."
   },
   "footer": {
+    "ariaLabel": "Footer",
     "privacy": "Privacy",
     "terms": "Terms",
     "contact": "Contact",

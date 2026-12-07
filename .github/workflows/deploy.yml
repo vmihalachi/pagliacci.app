@@ -35,6 +35,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec vp check
       - run: pnpm run build
+      # Tests that read the built pages (tests/): each navigation landmark has its own name.
+      - run: pnpm exec vp test run
       # Reads dist/ offline: dead links and anchors, hreflang, a page missing in a language, and a legal page
       # that never names a store or platform from vite.config.ts. A problem fails the job before the deploy.
       - run: pnpm exec laching-landing check
