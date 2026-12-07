@@ -105,9 +105,10 @@ if (hero && jokeBox && i18n.jokes?.length) {
   }
   let current = 0;
 
-  let performance = null; // { cancelled } while he speaks
+  let performance = null; // { cancelled, over } while he speaks, and while a cut one winds down
   let shushed = false;
   let interrupted = null; // { index, phase } when Shh cut him off
+  let resuming = null; // the Wake up click whose resume is pending; a newer Shh or Wake up replaces it
 
   /** Splits a line into words that appear one by one at speaking pace. Resolves false if cut off. */
   async function say(line, text, run) {
@@ -154,6 +155,7 @@ if (hero && jokeBox && i18n.jokes?.length) {
   /** Tells joke `index` from `phase` ("setup" or "punch"): the lights go down for the setup, up on the punch. */
   async function perform(index, phase = "setup") {
     const run = { cancelled: false };
+    run.over = new Promise((resolve) => (run.end = resolve));
     performance = run;
     current = index;
     another.setAttribute("aria-disabled", "true");
@@ -169,32 +171,34 @@ if (hero && jokeBox && i18n.jokes?.length) {
       setupLine.hidden = !setup;
       lights(0);
       await wait(reduceMotion.matches ? 0 : 450);
-      if (setup && !(await say(setupLine, setup, run))) return stopped(index, "setup");
-      if (run.cancelled) return stopped(index, "setup");
+      if (setup && !(await say(setupLine, setup, run))) return stopped(run, index, "setup");
+      if (run.cancelled) return stopped(run, index, "setup");
       // The beat: mouth closed, the bubble waits.
       beat.classList.add("on");
       await wait(setup ? 1200 : 500);
-      if (run.cancelled) return stopped(index, "punch");
+      if (run.cancelled) return stopped(run, index, "punch");
     }
     if (setup) {
       lights(nextGel);
-      if (!(await say(punchLine, punch, run))) return stopped(index, "punch");
+      if (!(await say(punchLine, punch, run))) return stopped(run, index, "punch");
     } else {
-      if (!(await say(punchLine, punch, run))) return stopped(index, "setup");
+      if (!(await say(punchLine, punch, run))) return stopped(run, index, "setup");
       lights(nextGel);
     }
-    performance = null;
+    if (performance === run) performance = null;
     interrupted = null;
     another.removeAttribute("aria-disabled");
+    run.end();
   }
 
-  function stopped(index, phase) {
-    performance = null;
+  function stopped(run, index, phase) {
+    if (performance === run) performance = null;
     interrupted = { index, phase };
+    run.end();
   }
 
   another.addEventListener("click", () => {
-    if (performance || shushed) return;
+    if (performance || shushed || resuming) return;
     aside.textContent = "";
     void perform(nextJoke());
   });
@@ -204,6 +208,7 @@ if (hero && jokeBox && i18n.jokes?.length) {
     shh.setAttribute("aria-pressed", String(shushed));
     shh.textContent = shushed ? i18n.wake : i18n.shh;
     if (shushed) {
+      resuming = null;
       root.dataset.shh = "on";
       mark.dataset.mood = "hushed";
       another.setAttribute("aria-disabled", "true");
@@ -217,11 +222,15 @@ if (hero && jokeBox && i18n.jokes?.length) {
     }
     delete root.dataset.shh;
     mark.dataset.mood = "awake";
-    if (interrupted) {
-      const { index, phase } = interrupted;
+    // A joke he was cut off in may still be winding down (Shh lands inside one of its waits): it counts as cut.
+    if (interrupted || performance) {
+      const wake = {};
+      resuming = wake;
       aside.textContent = i18n.wakeResume;
-      await wait(reduceMotion.matches ? 300 : 1100);
-      if (shushed) return;
+      await Promise.all([performance?.over, wait(reduceMotion.matches ? 300 : 1100)]);
+      if (resuming !== wake || shushed) return;
+      resuming = null;
+      const { index, phase } = interrupted;
       void perform(index, phase);
     } else {
       aside.textContent = i18n.woken;
