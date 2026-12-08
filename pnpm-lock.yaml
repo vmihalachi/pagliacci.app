@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@laching/landing':
-        specifier: 0.25.4
-        version: 0.25.4(@resvg/resvg-js@2.6.2)(vite-plus@1.9.0(@types/node@26.6.5)(@vitest/ui@5.1.2))
+        specifier: 0.26.0
+        version: 0.26.0(@resvg/resvg-js@2.6.2)(vite-plus@1.9.0(@types/node@26.6.5)(@vitest/ui@5.1.2))
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -51,8 +51,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@laching/landing@0.25.4':
-    resolution: {integrity: sha512-OslLk+SQwGgKmCtvaOlg8z1fIccwdElKDh0+lwBi8f8DgSl/0BwokMIgxZM8l5L3MnQQUQvOWb3gGzdY5rwh6g==}
+  '@laching/landing@0.26.0':
+    resolution: {integrity: sha512-uifvqilBhAJikGa425aTdoKFmHgR6j4zlv//Jqk4WxLCoF5oYOYHIOK8u25W6D6zLyIuu9ciYcBiXE9rKHt5ig==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -1032,7 +1032,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@laching/landing@0.25.4(@resvg/resvg-js@2.6.2)(vite-plus@1.9.0(@types/node@26.6.5)(@vitest/ui@5.1.2))':
+  '@laching/landing@0.26.0(@resvg/resvg-js@2.6.2)(vite-plus@1.9.0(@types/node@26.6.5)(@vitest/ui@5.1.2))':
     dependencies:
       '@resvg/resvg-js': 2.6.2
       vite-plus: 1.9.0(@types/node@26.6.5)(@vitest/ui@5.1.2)
