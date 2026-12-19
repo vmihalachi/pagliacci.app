@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   companionLanding,
-  escapeAttr,
   escapeHtml,
   scriptJson,
+  storeButton,
   type CompanionLandingOptions,
   type Locale,
 } from "@laching/landing";
@@ -48,10 +48,7 @@ const microsoftStoreUrl: string | null = null;
 
 /** One store's button (`.store`, `data-store`), or "coming soon" while there's no listing. */
 function storeLink(store: "mac" | "windows", url: string | null, label: string, soon: string) {
-  if (!url) {
-    return `<span class="store store-soon" data-store="${store}"><span>${escapeHtml(soon)}</span></span>`;
-  }
-  return `<a class="store" data-store="${store}" href="${escapeAttr(url)}"><span>${escapeHtml(label)}</span></a>`;
+  return storeButton({ store, url, label, soon, className: "store" });
 }
 
 /** Both store buttons (`.store-buttons`); main.js puts the visitor's own platform first. */
