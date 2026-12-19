@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
-  appleIcon,
   companionLanding,
   escapeAttr,
   escapeHtml,
@@ -47,31 +46,20 @@ const siteUrl = "https://pagliacci.app";
 const appStoreUrl: string | null = null;
 const microsoftStoreUrl: string | null = null;
 
-/** The four panes, for a Microsoft Store button. */
-const windowsIcon =
-  '<svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="1" y="1" width="10.5" height="10.5"/><rect x="12.5" y="1" width="10.5" height="10.5"/><rect x="1" y="12.5" width="10.5" height="10.5"/><rect x="12.5" y="12.5" width="10.5" height="10.5"/></g></svg>';
-
 /** One store's button (`.store`, `data-store`), or "coming soon" while there's no listing. */
-function storeLink(
-  store: "mac" | "windows",
-  url: string | null,
-  icon: string,
-  label: string,
-  soon: string,
-) {
+function storeLink(store: "mac" | "windows", url: string | null, label: string, soon: string) {
   if (!url) {
-    return `<span class="store store-soon" data-store="${store}">${icon}<span>${escapeHtml(soon)}</span></span>`;
+    return `<span class="store store-soon" data-store="${store}"><span>${escapeHtml(soon)}</span></span>`;
   }
-  return `<a class="store" data-store="${store}" href="${escapeAttr(url)}">${icon}<span>${escapeHtml(label)}</span></a>`;
+  return `<a class="store" data-store="${store}" href="${escapeAttr(url)}"><span>${escapeHtml(label)}</span></a>`;
 }
 
 /** Both store buttons (`.store-buttons`); main.js puts the visitor's own platform first. */
 function renderStoreButton(locale: Locale) {
   const { store } = locale;
-  return `<div class="store-buttons">${storeLink("mac", appStoreUrl, appleIcon, store.mac, store.soon)}${storeLink(
+  return `<div class="store-buttons">${storeLink("mac", appStoreUrl, store.mac, store.soon)}${storeLink(
     "windows",
     microsoftStoreUrl,
-    windowsIcon,
     store.windows,
     store.soonWindows,
   )}</div>`;

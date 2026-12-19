@@ -9,7 +9,7 @@ fonts or requests (`connect-src 'none'`).
 ## Build
 
 ```sh
-pnpm install
+npm ci
 vp dev                          # http://localhost:5173
 vp check                        # format, lint, type check
 vp build                        # dist/
