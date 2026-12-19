@@ -333,7 +333,7 @@ button {
   align-items: center;
   gap: 10px;
   min-height: 50px;
-  padding: 0 20px 0 16px;
+  padding: 0 20px;
   border-radius: 12px;
   background: var(--ink);
   color: var(--field);
@@ -353,11 +353,6 @@ button {
   background: transparent;
   color: inherit;
   box-shadow: inset 0 0 0 1.5px currentColor;
-}
-.store-icon {
-  width: 20px;
-  height: 20px;
-  flex: none;
 }
 .note {
   margin-top: 8px;
