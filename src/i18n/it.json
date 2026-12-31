@@ -33,6 +33,8 @@
   "hero": {
     "intro": "Mister Pagliacci è un pagliaccio triste che vive nella barra dei menu o nella barra delle applicazioni. Più o meno una volta all'ora ti racconta una battuta.",
     "another": "Un'altra",
+    "listen": "Ascolta",
+    "mute": "Togli l'audio",
     "shh": "Silenzio",
     "wake": "Svegliati"
   },
@@ -77,6 +79,7 @@
     "home": "Torna da Mister Pagliacci"
   },
   "runtime": {
+    "noAudio": "L'audio non funziona. Puoi comunque leggere la battuta.",
     "shhCut": "Silenzio. Si è fermato a metà parola e non fiaterà finché non lo svegli.",
     "shhQuiet": "Silenzio. Non fiaterà finché non lo svegli.",
     "wakeResume": "Dov'ero rimasto? Ah, sì:",

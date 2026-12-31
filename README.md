@@ -18,7 +18,11 @@ vp exec laching-landing check   # dist/: links, hreflang, every language, stores
 
 - `index.html` is a template: `{{key}}` placeholders are filled from `src/i18n/<language>.json`
   (`vite.config.ts`), and the build fails when a language is missing a key.
-- `src/jokes.json` holds the jokes the page tells, and `src/portrait.svg` his portrait.
+- `src/jokes.json` holds the jokes visitors tell him, and `src/portrait.svg` his portrait.
+- `app-data.ts` selects his four recorded jokes. With the app and its voices checked out, a build refreshes
+  `app-data/` with the words, clips and mouth tracks in both languages. Commit the snapshot with the site.
+  Standalone builds use that snapshot and check the words against each recording. The page requests audio
+  from its own origin only after someone presses Listen.
 - `og/` renders the social cards and icons at build time.
 
 ## Deploy

@@ -190,9 +190,19 @@ button {
 [data-mood="talking"] .p-smile {
   display: none;
 }
-[data-mood="talking"]:not([data-mouth="open"]) .p-flat,
-[data-mood="talking"][data-mouth="open"] .p-talk {
+[data-mood="talking"]:is(:not([data-mouth]), [data-mouth="0"]) .p-flat,
+[data-mood="talking"][data-mouth]:not([data-mouth="0"]) .p-talk {
   display: inline;
+}
+.p-talk {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-mouth="1"] .p-talk {
+  transform: scaleY(0.35);
+}
+[data-mouth="2"] .p-talk {
+  transform: scaleY(0.7);
 }
 [data-mood="talking"] .p-body {
   transform-box: view-box;
@@ -252,6 +262,9 @@ button {
 
 /* ---------- Buttons ---------- */
 
+.btn[hidden] {
+  display: none;
+}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -742,7 +755,7 @@ html:not(.js) :is(.acts, .btn-tell, .exchange) {
 
 /* ---------- Narrow screens ---------- */
 
-@media (max-width: 960px) {
+@media (max-width: 1160px) {
   .hero-foot {
     grid-template-columns: 1fr;
     justify-items: start;
@@ -754,6 +767,8 @@ html:not(.js) :is(.acts, .btn-tell, .exchange) {
   .get-inline .store-buttons {
     justify-content: flex-start;
   }
+}
+@media (max-width: 960px) {
   .manners-foot {
     grid-template-columns: 1fr;
   }

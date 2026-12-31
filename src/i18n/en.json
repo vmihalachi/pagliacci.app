@@ -33,6 +33,8 @@
   "hero": {
     "intro": "Mister Pagliacci is a sad clown who lives in your menu bar or taskbar. About once an hour, he tells you a joke.",
     "another": "Another one",
+    "listen": "Listen",
+    "mute": "Mute",
     "shh": "Shh",
     "wake": "Wake up"
   },
@@ -77,6 +79,7 @@
     "home": "Back to Mister Pagliacci"
   },
   "runtime": {
+    "noAudio": "The sound didn’t work. You can still read the joke.",
     "shhCut": "Shh. He stopped mid-word and won't make a sound until you wake him.",
     "shhQuiet": "Shh. Not a sound until you wake him.",
     "wakeResume": "Where was I? Ah, yes:",
