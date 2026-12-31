@@ -1,6 +1,7 @@
 // The home page's script: Mister Pagliacci telling jokes in the hero (setup with the lights down, a
 // 1.2 s beat, the punchline brings the lights up), keeping quiet after Shh, listening to the visitor's
-// jokes at the end, and putting their own platform's store first. It fetches nothing and stores only the chosen language.
+// jokes at the end, and putting their own platform's store first. Only Listen requests his recordings.
+import { speaker } from "./speech.js";
 
 const i18n = JSON.parse(document.getElementById("runtime-i18n")?.textContent || "{}");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -53,7 +54,7 @@ function flapMouth(mark) {
   let open = false;
   const timer = setInterval(() => {
     open = !open;
-    mark.dataset.mouth = open ? "open" : "closed";
+    mark.dataset.mouth = open ? "3" : "0";
   }, 125);
   return () => {
     clearInterval(timer);
@@ -93,6 +94,14 @@ if (hero && jokeBox && i18n.jokes?.length) {
   const mark = hero.querySelector(".mark-hero");
   const another = hero.querySelector('[data-action="another"]');
   const shh = hero.querySelector('[data-action="shh"]');
+  const listen = hero.querySelector('[data-action="listen"]');
+  const voice = speaker(mark, i18n.mouthFPS, reduceMotion);
+  let sound = false;
+  function setSound(on) {
+    sound = on;
+    listen.textContent = on ? i18n.mute : i18n.listen;
+    if (!on) voice.stop();
+  }
 
   // The first joke is the one already printed; the rest come shuffled, never the same twice in a row.
   let queue = [];
@@ -105,14 +114,37 @@ if (hero && jokeBox && i18n.jokes?.length) {
   }
   let current = 0;
 
-  let performance = null; // { cancelled, over } while he speaks, and while a cut one winds down
+  let performance = null;
   let shushed = false;
-  let interrupted = null; // { index, phase } when Shh cut him off
-  let resuming = null; // the Wake up click whose resume is pending; a newer Shh or Wake up replaces it
+  let resumePhase = null;
 
-  /** Splits a line into words that appear one by one at speaking pace. Resolves false if cut off. */
-  async function say(line, text, run) {
+  // Cancel immediately, including while a clip is loading or the lights are changing. Only the current
+  // performance may update the stage when its waits finish.
+  function stop() {
+    performance?.stopMouth?.();
+    performance = null;
+    voice.stop();
+    mark.dataset.mood = "awake";
+  }
+
+  async function say(line, text, clip, run) {
     line.hidden = false;
+    if (sound) {
+      line.textContent = text;
+      const played = await voice.play(clip);
+      if (run !== performance) return;
+      if (!played) {
+        setSound(false);
+        aside.textContent = i18n.noAudio;
+        await wait(Math.min(2400, text.length * 30));
+      }
+      return;
+    }
+    if (reduceMotion.matches) {
+      line.textContent = text;
+      await wait(Math.min(2400, text.length * 30));
+      return;
+    }
     const words = text.split(/(\s+)/).map((part) => {
       if (/^\s+$/.test(part)) return document.createTextNode(part);
       const word = document.createElement("span");
@@ -121,130 +153,124 @@ if (hero && jokeBox && i18n.jokes?.length) {
       return word;
     });
     line.replaceChildren(...words);
-    const spoken = words.filter((node) => node.nodeType === 1);
-    if (reduceMotion.matches) {
-      spoken.forEach((word) => word.classList.add("on"));
-      await wait(Math.min(2400, text.length * 30));
-      return !run.cancelled;
+    run.stopMouth = flapMouth(mark);
+    for (const word of words) {
+      if (run !== performance) return;
+      if (word.nodeType !== 1) continue;
+      word.classList.add("on");
+      await wait(70 + word.textContent.length * 52);
     }
-    const stop = flapMouth(mark);
-    try {
-      for (const word of spoken) {
-        if (run.cancelled) {
-          // Stopped mid-word: what was said stays, half of this word and a dash, the rest goes.
-          const text = word.textContent;
-          word.textContent = text.slice(0, Math.ceil(text.length / 2));
-          const dash = document.createElement("span");
-          dash.className = "cut";
-          dash.textContent = "—";
-          word.append(dash);
-          word.classList.add("on");
-          while (word.nextSibling) word.nextSibling.remove();
-          return false;
-        }
-        word.classList.add("on");
-        await wait(70 + word.textContent.length * 52);
-      }
-      return !run.cancelled;
-    } finally {
-      stop();
-      mark.dataset.mood = shushed ? "hushed" : "awake";
-    }
+    if (run !== performance) return;
+    run.stopMouth();
+    run.stopMouth = null;
+    mark.dataset.mood = "awake";
   }
 
-  /** Tells joke `index` from `phase` ("setup" or "punch"): the lights go down for the setup, up on the punch. */
+  /** Tell the joke from the start, or resume the part Shh interrupted. */
   async function perform(index, phase = "setup") {
-    const run = { cancelled: false };
-    run.over = new Promise((resolve) => (run.end = resolve));
+    const run = { phase };
     performance = run;
     current = index;
     another.setAttribute("aria-disabled", "true");
-    const [first, second] = i18n.jokes[index];
-    const setup = second ? first : "";
-    const punch = second ?? first;
+    const { lines, clips } = i18n.jokes[index];
+    const hasSetup = lines.length === 2;
     const nextGel = (lastGel % gelCount) + 1;
 
-    beat.classList.remove("on");
     if (phase === "setup") {
+      beat.classList.remove("on");
       punchLine.replaceChildren();
       setupLine.replaceChildren();
-      setupLine.hidden = !setup;
+      setupLine.hidden = !hasSetup;
       lights(0);
-      await wait(reduceMotion.matches ? 0 : 450);
-      if (setup && !(await say(setupLine, setup, run))) return stopped(run, index, "setup");
-      if (run.cancelled) return stopped(run, index, "setup");
-      // The beat: mouth closed, the bubble waits.
-      beat.classList.add("on");
-      await wait(setup ? 1200 : 500);
-      if (run.cancelled) return stopped(run, index, "punch");
+      // Start audio in the click itself. On the silent stage, give the lights time to dim.
+      if (!sound && !reduceMotion.matches) await wait(450);
+      if (run !== performance) return;
+      if (hasSetup) {
+        await say(setupLine, lines[0], clips[0], run);
+        if (run !== performance) return;
+        run.phase = "punch";
+        beat.classList.add("on");
+        await wait(i18n.partBeat * 1000);
+      } else if (!sound) {
+        await wait(500);
+      }
+      if (run !== performance) return;
     }
-    if (setup) {
-      lights(nextGel);
-      if (!(await say(punchLine, punch, run))) return stopped(run, index, "punch");
-    } else {
-      if (!(await say(punchLine, punch, run))) return stopped(run, index, "setup");
-      lights(nextGel);
-    }
-    if (performance === run) performance = null;
-    interrupted = null;
-    another.removeAttribute("aria-disabled");
-    run.end();
-  }
 
-  function stopped(run, index, phase) {
-    if (performance === run) performance = null;
-    interrupted = { index, phase };
-    run.end();
+    if (hasSetup) lights(nextGel);
+    await say(punchLine, lines.at(-1), clips.at(-1), run);
+    if (run !== performance) return;
+    if (!hasSetup) lights(nextGel);
+    performance = null;
+    another.removeAttribute("aria-disabled");
   }
 
   another.addEventListener("click", () => {
-    if (performance || shushed || resuming) return;
+    if (performance || shushed) return;
     aside.textContent = "";
     void perform(nextJoke());
   });
 
-  shh.addEventListener("click", async () => {
+  listen.hidden = false;
+  listen.addEventListener("click", () => {
+    if (shushed) return;
+    setSound(!sound);
+    if (!sound) return;
+    stop();
+    aside.textContent = "";
+    void perform(current);
+  });
+
+  shh.addEventListener("click", () => {
     shushed = !shushed;
     shh.setAttribute("aria-pressed", String(shushed));
     shh.textContent = shushed ? i18n.wake : i18n.shh;
     if (shushed) {
-      resuming = null;
+      resumePhase = performance?.phase;
+      // Stopped mid-word on the silent stage: leave half the next word and a dash.
+      const word = jokeBox.querySelector(".w:not(.on)");
+      if (word) {
+        const text = word.textContent;
+        word.textContent = text.slice(0, Math.ceil(text.length / 2));
+        const dash = document.createElement("span");
+        dash.className = "cut";
+        dash.textContent = "—";
+        word.append(dash);
+        word.classList.add("on");
+        while (word.nextSibling) word.nextSibling.remove();
+      }
+      stop();
       root.dataset.shh = "on";
       mark.dataset.mood = "hushed";
       another.setAttribute("aria-disabled", "true");
-      if (performance) {
-        performance.cancelled = true;
-        aside.textContent = i18n.shhCut;
-      } else {
-        aside.textContent = i18n.shhQuiet;
-      }
+      listen.setAttribute("aria-disabled", "true");
+      aside.textContent = resumePhase ? i18n.shhCut : i18n.shhQuiet;
       return;
     }
     delete root.dataset.shh;
     mark.dataset.mood = "awake";
-    // A joke he was cut off in may still be winding down (Shh lands inside one of its waits): it counts as cut.
-    if (interrupted || performance) {
-      const wake = {};
-      resuming = wake;
+    listen.removeAttribute("aria-disabled");
+    if (resumePhase) {
       aside.textContent = i18n.wakeResume;
-      await Promise.all([performance?.over, wait(reduceMotion.matches ? 300 : 1100)]);
-      if (resuming !== wake || shushed) return;
-      resuming = null;
-      const { index, phase } = interrupted;
-      void perform(index, phase);
+      void perform(current, resumePhase);
     } else {
       aside.textContent = i18n.woken;
       another.removeAttribute("aria-disabled");
     }
   });
 
-  // First joke: the printed one, told from the top.
-  jokeBox.classList.add("ready");
-  if (reduceMotion.matches) {
-    lights(1);
-  } else {
-    void perform(0);
+  function leave() {
+    if (sound && performance) shh.click();
   }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) leave();
+  });
+  window.addEventListener("pagehide", leave);
+
+  // The printed joke is always silent until the visitor chooses Listen.
+  jokeBox.classList.add("ready");
+  if (reduceMotion.matches) lights(1);
+  else void perform(0);
 }
 
 // THE FINALE: the visitor tells him a joke. Deadpan, then a hint, then he cracks.

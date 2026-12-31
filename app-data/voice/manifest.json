@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "languages": {
+    "en": {
+      "default": "clown",
+      "status": "shipping",
+      "voices": {
+        "clown": {
+          "clips": {
+            "general-long-shoes.1": {
+              "duration": 2.061,
+              "mouth": "12121232111111211133321000",
+              "renderHash": "f83db70bac8de6d20341f3f57326fb00ab4c6e6e19a57e249f9dd8e927636497",
+              "textHash": "f44492161af8be101aedcce554ff9abc77883e7450482ca9bf0254066a3ed9da"
+            },
+            "general-long-shoes.2": {
+              "duration": 2.573,
+              "mouth": "130301033030111113011111333200000",
+              "renderHash": "a4c98adac1717296a880861d1d6d582c380c0bfff4c24586b05c52a790cd2843",
+              "textHash": "e2bd70d6e87cf98cfb15731cd67839ec8d89041ecd96439c2a294890a75edb18"
+            },
+            "general-pie-hug": {
+              "duration": 2.953,
+              "mouth": "2003332102310000110002031131020022000",
+              "renderHash": "205c4b0708b5e539f01fec942db914e67340d3317991a1911f3f6af3f92facef",
+              "textHash": "b5d351c35422e195578e51290cc62340fd3c9655ba02fbd33806cd2d5a4f426b"
+            },
+            "general-tear.1": {
+              "duration": 3.026,
+              "mouth": "13231220001010101232121011101001100000",
+              "renderHash": "bc96715654b6bd231601701251ea882ba676c4378f6c340d70432d7878899ad4",
+              "textHash": "1c2528221e95bb58c3bbf3e0c8863611f46d44fb1984a70d3faed66fb067ef41"
+            },
+            "general-tear.2": {
+              "duration": 2.806,
+              "mouth": "133101100000002222210120121100000000",
+              "renderHash": "9d39140a901d5456ad83fa81c557cce40c32570f169019b068dcf31ee15f92cd",
+              "textHash": "41bd82f13ffedadef28d68e7329d4ad7c83e39cd47860e6600070b91b5c88c70"
+            },
+            "general-lion-chair.1": {
+              "duration": 4.131,
+              "mouth": "0333321111110212030000220113100000000222210210022000",
+              "renderHash": "020c21e4259ec7b3273d682d732ae5825ee06f8021b7e14346840f01fbac2ed1",
+              "textHash": "63d3c6e0cb06fe21f6c51ebf441f68f55fbe6bbc2ada36852880cf9e6f29d524"
+            },
+            "general-lion-chair.2": {
+              "duration": 1.729,
+              "mouth": "0331012100011021110000",
+              "renderHash": "910d33a7ee2c9839c26470958ed6fcd40c729bb1912a9735ff553dacc74c11f7",
+              "textHash": "88b63beae05e74d586f1030a7f9dc733c348c8e7706ee3bfec89467ebe730237"
+            }
+          },
+          "name": "Adam"
+        }
+      }
+    },
+    "it": {
+      "default": "clown",
+      "status": "shipping",
+      "voices": {
+        "clown": {
+          "clips": {
+            "general-long-shoes.1": {
+              "duration": 2.027,
+              "mouth": "01210020210130223233110000",
+              "renderHash": "a1c73b41935c07e52d6053f2260a16501237e4489107a350bad4db4b53a45479",
+              "textHash": "5b4870f52b28d717bd0303d0e9113dd33dbddc1b0cb9d23f8836bad93427299e"
+            },
+            "general-long-shoes.2": {
+              "duration": 2.696,
+              "mouth": "0332323333021012132120232233312100",
+              "renderHash": "ad066a4730e19eee786972829d1a750a8dfa87b1c9d40cf60a3b4c3ce576959c",
+              "textHash": "7379f9264ae67479ddf54d4c1be3bd4d14e7f7f97d03651387c943c67492718a"
+            },
+            "general-pie-hug": {
+              "duration": 3.353,
+              "mouth": "232120230220021001310233331221021221111100",
+              "renderHash": "6a2887691ea4b765ab9c5c541e11fb4144133457b764a06eaa6554796b1b2eb2",
+              "textHash": "9c4c82fec26c0c7de6922985e3ba11a0f00fc885cd29adeaf306b86b5e13d38a"
+            },
+            "general-tear.1": {
+              "duration": 3.157,
+              "mouth": "2303223201222113311222220110011202100000",
+              "renderHash": "1c6b41684f3dde04c4791e5f6aadb50beed8c150bcef20bd44cbd09f83adde93",
+              "textHash": "20b08bda957005e4280890b35881ad7066ceeb687c561c7e78826b4985152451"
+            },
+            "general-tear.2": {
+              "duration": 3.567,
+              "mouth": "032311110100000002202231331023022331311211000",
+              "renderHash": "260176b1290b45db57b86d016a0ad5f465e2df508e7959882ab6c16ceef2049a",
+              "textHash": "76eadfbdbf12d43f956f2976890e82338e8634b4e61d2f627489ed5a0a126a50"
+            },
+            "general-lion-chair.1": {
+              "duration": 4.658,
+              "mouth": "33133032201323201200110133310100000000023320002333311101000",
+              "renderHash": "f200444e85b71b21c6549f75ee747135e3f50b651ef70f1772cf52c1100d78a6",
+              "textHash": "a0aae0f0321dd0eaca47e82c0763c44b536b40a8f8fa6283aacae03596d89097"
+            },
+            "general-lion-chair.2": {
+              "duration": 2.069,
+              "mouth": "12122202321001321201211000",
+              "renderHash": "8519da2dcc78b1307793af1ae1f2ca2c5b44f8f5202e4baee74e630dfdf84ffb",
+              "textHash": "f4ed21049d1b243fcdeac7d85de153134f29cc1037139e1dd83e082c4b0ccc5c"
+            }
+          },
+          "name": "Livio"
+        }
+      }
+    }
+  },
+  "mouthFPS": 12.5
+}

@@ -8,6 +8,7 @@ import {
   type CompanionLandingOptions,
   type Locale,
 } from "@laching/landing";
+import { recordedJokes } from "./app-data";
 import { defineConfig } from "vite-plus";
 import {
   defaultLanguageCode,
@@ -24,15 +25,10 @@ const locales = Object.fromEntries(
   ]),
 ) as Record<LanguageCode, any>;
 
-/**
- * His jokes, per language. Drafts until milestone 3 writes the bank: then they come from the app's String
- * Catalog (`phrase.<id>`, `.1`/`.2`) by these ids, as on sunnysays, so the page quotes exactly what he says.
- * `yours` are the jokes a visitor tells him at the end of the page.
- */
-type Joke = { id: string; lines: [string] | [string, string] };
-const jokes = JSON.parse(readFileSync(resolve(root, "src/jokes.json"), "utf8")) as Record<
+const { jokes, voice } = recordedJokes(root);
+const yours = JSON.parse(readFileSync(resolve(root, "src/jokes.json"), "utf8")) as Record<
   LanguageCode,
-  { his: Joke[]; yours: [string, string][] }
+  [string, string][]
 >;
 
 /** Mister Pagliacci in a few lines (the menu bar glyph's style), inlined so CSS can switch his moods. */
@@ -63,7 +59,7 @@ function renderStoreButton(locale: Locale) {
 }
 
 /** A joke's lines as the hero prints them before the script takes over (and for readers without it). */
-function renderJoke(joke: Joke) {
+function renderJoke(joke: { lines: string[] }) {
   const [first, second] = joke.lines;
   const setup = second ? first : "";
   const punch = second ?? first;
@@ -111,6 +107,8 @@ const moreFrom: NonNullable<CompanionLandingOptions<Language>["moreFrom"]> = {
 const landing = companionLanding({
   root,
   siteUrl,
+  csp: { mediaSrc: "'self'" },
+  extraPlugins: [voice.plugin()],
   appStoreUrl,
   // What `laching-landing check` holds every legal page to, in every language: both stores (each the store
   // button's listing URL, null while it isn't live) and both platforms, as the pages write them.
@@ -125,7 +123,7 @@ const landing = companionLanding({
       case "portrait":
         return portrait;
       case "firstJoke":
-        return renderJoke(jokes[language.code].his[0]);
+        return renderJoke(jokes[language.code][0]);
       // The 404's words in every language, with its footer's, for not-found.js to pick the visitor's.
       case "notFoundJson":
         return scriptJson(
@@ -152,8 +150,12 @@ const landing = companionLanding({
       case "runtimeJson":
         return scriptJson({
           ...locale.runtime,
-          jokes: jokes[language.code].his.map(({ lines }) => lines),
-          yours: jokes[language.code].yours,
+          jokes: jokes[language.code],
+          mouthFPS: voice.mouthFPS,
+          partBeat: voice.partBeat,
+          listen: locale.hero.listen,
+          mute: locale.hero.mute,
+          yours: yours[language.code],
           tell: locale.finale.tell,
           again: locale.finale.again,
           shh: locale.hero.shh,
@@ -181,7 +183,7 @@ const landing = companionLanding({
   storeButton: renderStoreButton,
   moreFrom,
   localeProblems: ({ code }) =>
-    jokes[code as LanguageCode]?.his.length ? undefined : `No jokes for ${code} in src/jokes.json`,
+    yours[code as LanguageCode]?.length ? undefined : `No jokes for ${code} in src/jokes.json`,
   og: {
     dir: resolve(root, "og"),
     iconPath: resolve(root, "public/favicon.svg"),
@@ -189,7 +191,7 @@ const landing = companionLanding({
     iconBackground: "#B8321D",
     // The card prints his first joke, from the same list the page plays.
     copy: (language, locale) => {
-      const [first, second] = jokes[language.code].his[0].lines;
+      const [first, second] = jokes[language.code][0].lines;
       return { ...locale.og, setup: second ? first : "", ...twoLines(second ?? first) };
     },
   },
@@ -198,7 +200,7 @@ const landing = companionLanding({
 export default defineConfig({
   ...landing,
   // The site check is a byte-for-byte copy of agent-setup's site-check.mjs, so the formatter leaves it as it is.
-  fmt: { ignorePatterns: ["scripts/site-check.mjs"] },
+  fmt: { ignorePatterns: ["scripts/site-check.mjs", "app-data/**"] },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },

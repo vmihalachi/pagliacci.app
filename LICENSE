@@ -27,6 +27,6 @@ structure of the pages).
 
 What it doesn't cover:
 
-- The content: the copy and its translations, the privacy policy and terms, the jokes (`src/jokes.json`), Mister Pagliacci (the character, his portrait and every drawing of him), the icons and social images are © 2026 Vlad Mihalachi, all rights reserved. The Mister Pagliacci name, character
+- The content: the copy and its translations, the privacy policy and terms, the jokes and recordings (`src/jokes.json` and `app-data/`), Mister Pagliacci (the character, his portrait and every drawing of him), the icons and social images are © 2026 Vlad Mihalachi, all rights reserved. The Mister Pagliacci name, character
   and logo are not licensed for reuse.
 - The fonts in `src/fonts/` and `og/fonts/` keep their own license (SIL Open Font License, see the `OFL-*.txt` file next to them).
